@@ -1,0 +1,7 @@
+--Calculos--
+
+Columna 1: Media: 40.20, Desv Estd: 22.32, Mediana: 33.00
+Columna 2: Media: 42.00, Desv Estd: 25.73, Mediana: 44.00
+Columna 3: Media: 54.60, Desv Estd: 38.87, Mediana: 76.00
+Columna 4: Media: 31.60, Desv Estd: 16.64, Mediana: 24.00
+Columna 5: Media: 57.40, Desv Estd: 24.58, Mediana: 68.00

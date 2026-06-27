@@ -1,0 +1,200 @@
+object PreP: TPreP
+  Left = 342
+  Height = 985
+  Top = 32
+  Width = 1924
+  Caption = 'Preprocesamiento'
+  ClientHeight = 985
+  ClientWidth = 1924
+  Menu = MainMenu
+  OnCreate = FormCreate
+  object Matriz: TStringGrid
+    Left = 0
+    Height = 440
+    Top = 96
+    Width = 700
+    ColCount = 1
+    FixedCols = 0
+    RowCount = 1
+    TabOrder = 0
+  end
+  object MinMax: TButton
+    Left = 0
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'MinMax'
+    TabOrder = 1
+    OnClick = MinMaxClick
+  end
+  object min: TTrackBar
+    Left = 80
+    Height = 51
+    Top = 40
+    Width = 80
+    Max = 100
+    Position = 0
+    TabOrder = 2
+  end
+  object max: TTrackBar
+    Left = 0
+    Height = 51
+    Top = 40
+    Width = 80
+    Max = 100
+    Min = 1
+    Position = 1
+    TabOrder = 3
+  end
+  object displayM: TStringGrid
+    Left = 0
+    Height = 450
+    Top = 532
+    Width = 700
+    ColCount = 1
+    FixedCols = 0
+    GridLineColor = clInfoBk
+    RowCount = 1
+    TabOrder = 4
+  end
+  object Zscore: TButton
+    Left = 160
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Z-score'
+    TabOrder = 5
+    OnClick = ZscoreClick
+  end
+  object EDecimal: TButton
+    Left = 320
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Escala'
+    TabOrder = 6
+    OnClick = EDecimalClick
+  end
+  object MedDesv: TButton
+    Left = 480
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Media, Desv Std'
+    TabOrder = 7
+    OnClick = MedDesvClick
+  end
+  object DisplayMMM: TMemo
+    Left = 704
+    Height = 315
+    Top = 96
+    Width = 500
+    Lines.Strings = (
+      'Memo1'
+    )
+    ScrollBars = ssVertical
+    TabOrder = 8
+  end
+  object Grafica: TChart
+    Left = 704
+    Height = 566
+    Top = 416
+    Width = 1200
+    AxisList = <    
+      item
+        Marks.LabelBrush.Style = bsClear
+        Minors = <>
+        Title.LabelFont.Orientation = 900
+        Title.LabelBrush.Style = bsClear
+      end    
+      item
+        Intervals.Count = 10
+        Intervals.MaxLength = 100
+        Intervals.NiceSteps = '1'
+        Intervals.Options = [aipUseCount, aipUseMaxLength, aipUseMinLength, aipUseNiceSteps]
+        TickLength = 2
+        Alignment = calBottom
+        Arrow.Length = 5
+        Arrow.Width = 2
+        Marks.LabelBrush.Style = bsClear
+        Minors = <>
+        Title.LabelBrush.Style = bsClear
+      end>
+    Title.Text.Strings = (
+      'TAChart'
+    )
+    object GraficaBarras: TBarSeries
+      BarBrush.Color = clRed
+    end
+  end
+  object GrafBarras: TButton
+    Left = 640
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Grafica de barras'
+    TabOrder = 10
+    OnClick = GrafBarrasClick
+  end
+  object GrafDisp: TButton
+    Left = 800
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Grafica de dispersion'
+    TabOrder = 11
+    OnClick = GrafDispClick
+  end
+  object GrafBoxPlot: TButton
+    Left = 960
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Grafica de caja'
+    TabOrder = 12
+    OnClick = GrafBoxPlotClick
+  end
+  object MainMenu: TMainMenu
+    Left = 216
+    Top = 48
+    object Archivo: TMenuItem
+      Caption = 'Archivo'
+      object openM: TMenuItem
+        Caption = 'Abrir matriz'
+        OnClick = openMClick
+      end
+      object GmtzMM: TMenuItem
+        Caption = 'Guardar MinMax'
+        OnClick = GmtzMMClick
+      end
+      object GmtzZs: TMenuItem
+        Caption = 'Guardar Z-Score'
+        OnClick = GmtzZsClick
+      end
+      object GmtzED: TMenuItem
+        Caption = 'Guardar EscDec'
+        OnClick = GmtzEDClick
+      end
+      object Gcalcs: TMenuItem
+        Caption = 'Guardar Calculos'
+        OnClick = GcalcsClick
+      end
+    end
+    object vetanas: TMenuItem
+      Caption = 'Herramientas'
+      object Form2: TMenuItem
+        Caption = 'Graficas'
+        OnClick = Form2Click
+      end
+    end
+  end
+  object abrir: TOpenDialog
+    Left = 176
+    Top = 48
+  end
+  object guardar: TSaveDialog
+    Filter = '*.txt|*.txt'
+    Left = 264
+    Top = 48
+  end
+end

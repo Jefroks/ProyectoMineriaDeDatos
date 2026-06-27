@@ -1,0 +1,265 @@
+object PreP: TPreP
+  Left = 251
+  Height = 985
+  Top = 148
+  Width = 1920
+  Caption = 'Preprocesamiento'
+  ClientHeight = 985
+  ClientWidth = 1920
+  Menu = MainMenu
+  LCLVersion = '4.4.0.0'
+  OnCreate = FormCreate
+  object Matriz: TStringGrid
+    AnchorSideBottom.Side = asrBottom
+    Left = 0
+    Height = 440
+    Top = 96
+    Width = 700
+    ColCount = 1
+    FixedCols = 0
+    RowCount = 1
+    TabOrder = 0
+  end
+  object MinMax: TButton
+    Left = 0
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'MinMax'
+    TabOrder = 1
+    OnClick = MinMaxClick
+  end
+  object min: TTrackBar
+    Left = 0
+    Height = 51
+    Top = 40
+    Width = 80
+    Max = 100
+    Position = 0
+    TabOrder = 2
+  end
+  object max: TTrackBar
+    Left = 80
+    Height = 51
+    Top = 40
+    Width = 80
+    Max = 100
+    Min = 1
+    Position = 1
+    TabOrder = 3
+  end
+  object displayM: TStringGrid
+    AnchorSideBottom.Side = asrBottom
+    Left = 0
+    Height = 440
+    Top = 536
+    Width = 700
+    Anchors = [akTop, akLeft, akBottom]
+    ColCount = 1
+    FixedCols = 0
+    GridLineColor = clInfoBk
+    RowCount = 1
+    TabOrder = 4
+  end
+  object Zscore: TButton
+    Left = 160
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Z-score'
+    TabOrder = 5
+    OnClick = ZscoreClick
+  end
+  object EDecimal: TButton
+    Left = 320
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Escala'
+    TabOrder = 6
+    OnClick = EDecimalClick
+  end
+  object MedDesv: TButton
+    Left = 480
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Media, Desv Std'
+    TabOrder = 7
+    OnClick = MedDesvClick
+  end
+  object DisplayMMM: TMemo
+    AnchorSideRight.Control = displayGraficas
+    Left = 696
+    Height = 315
+    Top = 96
+    Width = 512
+    Anchors = [akTop, akLeft, akRight]
+    ScrollBars = ssVertical
+    TabOrder = 8
+  end
+  object Grafica: TChart
+    Left = 800
+    Height = 566
+    Top = 416
+    Width = 1000
+    AxisList = <    
+      item
+        Marks.LabelBrush.Style = bsClear
+        Minors = <>
+        Title.LabelFont.Orientation = 900
+        Title.LabelBrush.Style = bsClear
+      end    
+      item
+        Grid.Style = psinsideFrame
+        Intervals.Options = [aipUseCount, aipUseMaxLength, aipUseMinLength, aipUseNiceSteps]
+        TickLength = 2
+        Alignment = calBottom
+        Arrow.Length = 5
+        Arrow.Width = 2
+        AxisPen.Visible = True
+        Marks.Frame.Style = psSolid
+        Marks.LabelBrush.Style = bsClear
+        Marks.Range.Max = 10
+        Marks.Range.Min = 1
+        Minors = <>
+        Range.Min = 10
+        Range.UseMax = True
+        Range.UseMin = True
+        Title.LabelBrush.Style = bsClear
+      end>
+    Legend.BackgroundBrush.Color = clWhite
+    Margins.Left = 2
+    Margins.Top = 2
+    Margins.Right = 2
+    Margins.Bottom = 1
+    Title.Text.Strings = (
+      'TAChart'
+    )
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    object GraficaBarras: TBarSeries
+      BarBrush.Color = clNavy
+      BarWidthPercent = 50
+    end
+    object GraficaDisp: TLineSeries
+      LineType = ltNone
+      Pointer.Brush.Color = clGradientActiveCaption
+      Pointer.HorizSize = 3
+      Pointer.VertSize = 3
+      Pointer.Visible = True
+      ShowPoints = True
+    end
+    object GraficaBoxPlot: TBoxAndWhiskerSeries
+      BoxBrush.Color = clNone
+      BoxWidth = 40
+    end
+  end
+  object GrafBarras: TButton
+    Left = 640
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Grafica de barras'
+    TabOrder = 10
+    OnClick = GrafBarrasClick
+  end
+  object GrafDisp: TButton
+    Left = 800
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Grafica de dispersion'
+    TabOrder = 11
+    OnClick = GrafDispClick
+  end
+  object GrafBoxPlot: TButton
+    Left = 960
+    Height = 36
+    Top = 0
+    Width = 160
+    Caption = 'Grafica de caja'
+    TabOrder = 12
+    OnClick = GrafBoxPlotClick
+  end
+  object colA: TComboBox
+    Left = 760
+    Height = 36
+    Top = 40
+    Width = 120
+    ItemHeight = 0
+    TabOrder = 13
+    Text = 'columna A'
+  end
+  object colB: TComboBox
+    Left = 880
+    Height = 36
+    Top = 40
+    Width = 120
+    ItemHeight = 0
+    TabOrder = 14
+    Text = 'columna B'
+  end
+  object displayGraficas: TStringGrid
+    Left = 1208
+    Height = 312
+    Top = 96
+    Width = 704
+    Anchors = [akTop, akLeft, akRight]
+    ColCount = 1
+    FixedCols = 0
+    FixedRows = 0
+    RowCount = 1
+    TabOrder = 15
+  end
+  object MainMenu: TMainMenu
+    Left = 1392
+    Top = 16
+    object Archivo: TMenuItem
+      Caption = 'Archivo'
+      object openM: TMenuItem
+        Caption = 'Abrir matriz'
+        OnClick = openMClick
+      end
+      object GmtzMM: TMenuItem
+        Caption = 'Guardar MinMax'
+        OnClick = GmtzMMClick
+      end
+      object GmtzZs: TMenuItem
+        Caption = 'Guardar Z-Score'
+        OnClick = GmtzZsClick
+      end
+      object GmtzED: TMenuItem
+        Caption = 'Guardar EscDec'
+        OnClick = GmtzEDClick
+      end
+      object Gcalcs: TMenuItem
+        Caption = 'Guardar Calculos'
+        OnClick = GcalcsClick
+      end
+    end
+    object vetanas: TMenuItem
+      Caption = 'Herramientas'
+      object naiveBayesMenu: TMenuItem
+        Caption = 'Naive Bayes'
+        OnClick = naiveBayesMenuClick
+      end
+      object DatosSinteticosMenu: TMenuItem
+        Caption = 'Datos sinteticos'
+        OnClick = DatosSinteticosMenuClick
+      end
+      object DIANAmenu: TMenuItem
+        Caption = 'DIANA'
+        OnClick = DIANAmenuClick
+      end
+    end
+  end
+  object abrir: TOpenDialog
+    Left = 1264
+    Top = 16
+  end
+  object guardar: TSaveDialog
+    Filter = '*.txt|*.txt'
+    Left = 1320
+    Top = 16
+  end
+end
